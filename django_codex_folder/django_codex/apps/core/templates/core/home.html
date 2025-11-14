@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home - Django Codex{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+{% block extra_css %}
+
+
+<style>
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+  }
+  .card {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+  }
+  a {
+    color: var(--link-color);
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
+  .btn-primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+  }
+  .btn-primary:hover {
+    background-color: var(--btn-primary-hover);
+  }
+  .btn-secondary {
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+  }
+  .alert {
+    background-color: var(--alert-bg);
+    color: var(--alert-text);
+  }
+
+  /* === HERO SECTION === */
+  .hero-section {
+    background-image: url('https://raw.githubusercontent.com/lexi-public/static-images/main/django_python_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: var(--text-primary);
+  }
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .05);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+  }
+  .hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+  }
+
+  /* === OFFER CARDS === */
+  .offer-card {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-radius: 18px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .offer-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  }
+  .offer-card i {
+    font-size: 2.5rem;
+    color: var(--btn-primary-bg);
+    margin-bottom: 15px;
+  }
+  .offer-card h5 {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* === COURSE CARDS === */
+  .course-card {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+  .course-card i {
+    font-size: 2rem;
+    color: var(--btn-primary-bg);
+    margin-bottom: 12px;
+  }
+
+  /* === PLAYGROUND SECTION === */
+  .playground-section {
+    background-color: var(--card-bg);
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+  }
+
+  /* === COMMUNITY SECTION === */
+  .community-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--card-bg);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+  }
+
+  /* === FOOTER CTA === */
+  .footer-cta {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    text-align: center;
+    padding: 80px 20px;
+    border-radius: 18px;
+  }
+</style>
+
+{% endblock  %}
+
+
+<!-- HERO -->
+<div class="hero-section d-flex justify-content-center align-items-center text-center" 
+     style="background: linear-gradient(135deg, #e8f5ee, #ffffff); min-height: 80vh;">
+  <div class="hero-content px-3">
+    <h1 class="display-4 fw-bold mb-3">Learn Django Step-By-Step — From Beginner To Job Ready</h1>
+    <p class="lead mb-4">Build real apps. Deploy them. Get hired.</p>
+    <a href="#" class="btn btn-primary btn-lg rounded-pill me-3 shadow-sm">Get Started</a>
+    <a href="#" class="btn btn-outline-success btn-lg rounded-pill">Browse Courses</a>
+  </div>
+</div>
+
+<!-- PLATFORM OFFERS -->
+<div class="container my-5">
+  <h3 class="fw-bold text-center mb-4 text-success">What Django Codex Offers</h3>
+  <div class="row g-4">
+    <div class="col-md-3">
+      <a href="{% url 'core:django_roadmap' %}" class="text-decoration-none text-success">
+        <div class="offer-card">
+          <i class="bi bi-kanban-fill"></i>
+          <h5>Structured Roadmaps</h5>
+          <p class="small">Step-by-step learning with clear guidance.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3">
+      <div class="offer-card">
+        <i class="bi bi-code-slash"></i>
+        <h5>Real World Projects</h5>
+        <p class="small">Build projects that showcase your skills.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="offer-card">
+        <i class="bi bi-terminal-fill"></i>
+        <h5>Code Playground</h5>
+        <p class="small">Experiment with Django/Python directly in browser.</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="offer-card">
+        <i class="bi bi-people-fill"></i>
+        <h5>Community Q&A</h5>
+        <p class="small">Learn with 1200+ developers in our community.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP COURSES -->
+<div class="container my-5">
+  <h3 class="fw-bold mb-4 text-center text-success">Top Courses & Tracks</h3>
+  <div class="row g-4 text-success">
+    <div class="col-md-4">
+      <div class="course-card">
+        <i class="bi bi-lightbulb-fill"></i>
+        <h5>Django Beginner</h5>
+        <a href="#" class="text-decoration-none small fw-semibold mt-2 d-block text-success">Start Now →</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="course-card">
+        <i class="bi bi-bar-chart-fill"></i>
+        <h5>Django Advanced</h5>
+        <a href="#" class="text-decoration-none small fw-semibold mt-2 d-block text-success">Start Now →</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="course-card">
+        <i class="bi bi-gear-fill"></i>
+        <h5>Django REST Framework</h5>
+        <a href="#" class="text-decoration-none small fw-semibold mt-2 d-block text-success">Start Now →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYGROUND -->
+<div class="container playground-section my-5 text-success">
+  <h4 class="fw-bold mb-3">Write Django / Python code directly in browser</h4>
+  <a href="#" class="btn btn-outline-success rounded-pill px-4 py-2 fw-semibold">Try Playground</a>
+</div>
+
+<!-- COMMUNITY -->
+<div class="container community-section my-5 text-success">
+  <h4 class="fw-bold mb-3">Join 1200+ developers learning Django together</h4>
+  <a href="#" class="btn btn-success rounded-pill px-4 py-2 fw-semibold">Join Discord</a>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="container footer-cta my-5">
+  <h2 class="fw-bold mb-3">Start Learning Django Today → Build your first project in 7 days</h2>
+  <a href="#" class="btn btn-light rounded-pill px-5 py-3 fw-semibold">Start Free</a>
+</div>
+
+{% endblock %}

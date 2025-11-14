@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Python & Django Tips & Tricks - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+.tips-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+.tip-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 1.8rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.tip-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.tip-card h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+.tip-card ul {
+    list-style: none;
+    padding-left: 0;
+    color: var(--text-secondary);
+}
+.tip-card ul li {
+    margin-bottom: 0.8rem;
+}
+.tip-card code {
+    display: block;
+    background: #f5f5f5;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: #e74c3c;
+}
+.badge {
+    display: inline-block;
+    padding: 0.15em 0.5em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: #0c4b33;
+    border-radius: 0.25rem;
+    margin-left: 0.5rem;
+}
+.page-title {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.page-subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Python & Django Tips & Tricks</h1>
+    <p class="page-subtitle">Master Python and Django development — from fundamental syntax to production-grade debugging and deployment.</p>
+
+    <div class="tips-container">
+
+        <!-- BEGINNER LEVEL -->
+        <div class="tip-card">
+            <h3>Beginner Tips <span class="badge">Beginner</span></h3>
+            <ul>
+                <li><strong>Python Syntax & Basics:</strong>
+                    <ul>
+                        <li>Always use 4 spaces per indentation. Avoid mixing tabs and spaces — it causes <code>IndentationError</code>.</li>
+                        <li>Variable names should be meaningful and lowercase with underscores (snake_case).</li>
+                        <li>Use <code>input()</code> for user input and <code>print()</code> for debugging output.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Common Errors:</strong>
+                    <ul>
+                        <li><strong>SyntaxError:</strong> Unclosed strings or missing colons.</li>
+                        <li><strong>NameError:</strong> Variable used before being defined.</li>
+                        <li><strong>TypeError:</strong> Unsupported operations between different data types.</li>
+                        <li><strong>IndentationError:</strong> Inconsistent spacing or missing indentation.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Django Fundamentals:</strong>
+                    <ul>
+                        <li>After creating models → <code>python manage.py makemigrations</code> → <code>migrate</code>.</li>
+                        <li>Check that your app is listed inside <code>INSTALLED_APPS</code>.</li>
+                        <li>Run the server using <code>python manage.py runserver</code>.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Templates & Static Files:</strong>
+                    <ul>
+                        <li>Always start templates with <code>{% load static %}</code>.</li>
+                        <li>Use <code>{{ variable }}</code> correctly and handle NoneType carefully.</li>
+                        <li>Check for missing static paths if images or CSS don't load.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Debugging Tip:</strong> Use <code>print()</code> and <code>dir()</code> to explore variables and objects.</li>
+                <li><strong>Practice:</strong> Build small projects (calculator, to-do app, note manager).</li>
+            </ul>
+        </div>
+
+        <!-- INTERMEDIATE LEVEL -->
+        <div class="tip-card">
+            <h3>Intermediate Tips <span class="badge">Intermediate</span></h3>
+            <ul>
+                <li><strong>Python Skills:</strong>
+                    <ul>
+                        <li>Use list and dict comprehensions for cleaner loops.</li>
+                        <li>Use <code>enumerate()</code> and <code>zip()</code> to iterate efficiently.</li>
+                        <li>Learn <code>lambda</code> functions and <code>map()</code>/<code>filter()</code> for functional-style programming.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Django Development:</strong>
+                    <ul>
+                        <li>Use <code>python manage.py shell_plus</code> (from django-extensions) for interactive testing.</li>
+                        <li>Organize templates inside app-specific folders (e.g., <code>appname/templates/appname/</code>).</li>
+                        <li>Use <code>select_related()</code> and <code>prefetch_related()</code> to optimize ORM queries.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Debugging Techniques:</strong>
+                    <ul>
+                        <li>Use <code>django-debug-toolbar</code> to monitor SQL queries and page performance.</li>
+                        <li>Check traceback carefully — the last line usually tells you the true error.</li>
+                        <li>Always restart the server after changing models or settings.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Common Errors Explained:</strong>
+                    <ul>
+                        <li><strong>TemplateDoesNotExist:</strong> Template folder or path issue.</li>
+                        <li><strong>ImproperlyConfigured:</strong> Missing settings (DATABASES, TEMPLATES, etc.)</li>
+                        <li><strong>FieldError:</strong> Wrong model field name in queries.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Performance Tip:</strong> Minimize database hits using queryset caching and batch operations.</li>
+            </ul>
+        </div>
+
+        <!-- PROFESSIONAL LEVEL -->
+        <div class="tip-card">
+            <h3>Professional Tips <span class="badge">Professional</span></h3>
+            <ul>
+                <li><strong>Advanced Python Concepts:</strong>
+                    <ul>
+                        <li>Use decorators for repetitive logic (e.g., permission checks).</li>
+                        <li>Learn context managers (using <code>with</code>) for safe file/database handling.</li>
+                        <li>Understand generators for large dataset efficiency.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Django Architecture:</strong>
+                    <ul>
+                        <li>Use Class-Based Views (CBVs) for cleaner, reusable code.</li>
+                        <li>Implement Django REST Framework (DRF) for APIs.</li>
+                        <li>Utilize Celery + Redis for asynchronous task handling.</li>
+                        <li>Implement caching layers (Redis, Memcached).</li>
+                    </ul>
+                </li>
+
+                <li><strong>Testing & Debugging:</strong>
+                    <ul>
+                        <li>Write unit tests using <code>django.test.TestCase</code>.</li>
+                        <li>Use <code>pytest-django</code> for scalable testing setups.</li>
+                        <li>Use <code>logging</code> instead of <code>print</code> for production diagnostics.</li>
+                        <li>Profile performance with <code>cProfile</code> or <code>django-silk</code>.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Production Optimization:</strong>
+                    <ul>
+                        <li>Use <code>DEBUG=False</code> and configure <code>ALLOWED_HOSTS</code>.</li>
+                        <li>Serve static files via Nginx/Gunicorn or WhiteNoise.</li>
+                        <li>Use environment variables to hide secrets and API keys.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Database Tips:</strong>
+                    <ul>
+                        <li>Always backup before migrations.</li>
+                        <li>Use database indexing for frequently queried fields.</li>
+                        <li>Monitor queries using <code>django.db.connection.queries</code>.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- EXPERT LEVEL -->
+        <div class="tip-card">
+            <h3>Expert Tips <span class="badge">Expert</span></h3>
+            <ul>
+                <li><strong>Performance & Scaling:</strong>
+                    <ul>
+                        <li>Use async Django (ASGI) for handling thousands of connections.</li>
+                        <li>Load balance with Nginx + Gunicorn/Uvicorn workers.</li>
+                        <li>Cache full pages using Django’s cache middleware or Cloudflare.</li>
+                    </ul>
+                </li>
+
+                <li><strong>System Design & Architecture:</strong>
+                    <ul>
+                        <li>Implement microservices using DRF + Celery + message brokers (RabbitMQ, Kafka).</li>
+                        <li>Use GraphQL (via Graphene-Django) for flexible APIs.</li>
+                        <li>Split settings into multiple environments: dev, staging, production.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Advanced Debugging & Monitoring:</strong>
+                    <ul>
+                        <li>Use Sentry or Prometheus + Grafana for error and metric tracking.</li>
+                        <li>Log all exceptions to a centralized system for faster incident response.</li>
+                        <li>Monitor slow queries using Django ORM signals.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Security & Best Practices:</strong>
+                    <ul>
+                        <li>Use HTTPS, CSRF protection, and security middlewares.</li>
+                        <li>Regularly run <code>manage.py check --deploy</code> for unsafe settings.</li>
+                        <li>Use <code>SECURE_HSTS_SECONDS</code> and <code>SECURE_SSL_REDIRECT</code>.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Deployment:</strong>
+                    <ul>
+                        <li>Use Docker for containerized builds and easy environment replication.</li>
+                        <li>Use GitHub Actions or Jenkins for CI/CD automation.</li>
+                        <li>Automate static collection, migration, and health checks during deployment.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Expert Mindset:</strong> Prioritize maintainability, documentation, and monitoring — not just code quantity.</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

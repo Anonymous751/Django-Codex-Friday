@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Django Roadmap – Professional Level | Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+/* === MAIN SECTION === */
+.roadmap-section {
+  position: relative;
+  padding: 60px 20px 150px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  overflow-x: hidden;
+}
+
+/* === HEADER === */
+.roadmap-header {
+  text-align: center;
+  margin-bottom: 100px;
+  animation: fadeInDown 1s ease forwards;
+}
+.roadmap-header h1 {
+  font-size: 2.9rem;
+  font-weight: 800;
+  color: #0C4B33;
+}
+.roadmap-header p {
+  color: #555;
+  font-size: 1.1rem;
+  max-width: 780px;
+  margin: 16px auto;
+  line-height: 1.7;
+}
+
+/* === CURVY PATH === */
+.path-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.roadmap-svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 1200px;
+  height: 1600px;
+  z-index: 1;
+}
+.roadmap-svg path {
+  stroke: #0C4B33;
+  stroke-width: 6px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 12 14;
+  animation: dashFlow 5s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(12,75,51,0.3));
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -1000; }
+}
+
+/* === TOPICS === */
+.topics {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 160px;
+  margin-top: 80px;
+}
+
+/* === CARD DESIGN === */
+.topic {
+  position: relative;
+  width: 360px;
+  background: white;
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.6s ease;
+  cursor: pointer;
+}
+.topic.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.topic:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(12, 75, 51, 0.25);
+}
+
+/* === CARD CONTENT === */
+.topic h4 {
+  color: #0C4B33;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+.topic p {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.topic .time {
+  color: #117A55;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.topic .practice {
+  font-style: italic;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* === ALTERNATE SIDES === */
+.topic:nth-child(odd) {
+  align-self: flex-start;
+  margin-left: 14%;
+}
+.topic:nth-child(even) {
+  align-self: flex-end;
+  margin-right: 14%;
+}
+
+/* === CONNECTING GLOW DOT === */
+.topic::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #16a34a, #0C4B33);
+  box-shadow: 0 0 25px rgba(22,163,74,0.6);
+  animation: pulse 2.8s infinite ease-in-out;
+}
+.topic:nth-child(odd)::before { left: -70px; }
+.topic:nth-child(even)::before { right: -70px; }
+
+@keyframes pulse {
+  0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+  50% { transform: translateY(-50%) scale(1.4); opacity: 0.7; }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 992px) {
+  .roadmap-svg { display: none; }
+  .topics {
+    gap: 120px;
+  }
+  .topic,
+  .topic:nth-child(odd),
+  .topic:nth-child(even) {
+    align-self: center;
+    margin: 0;
+    width: 90%;
+  }
+  .topic::before {
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.expert-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(90deg, #16a34a, #0d9488);
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(13,148,136,0.3);
+  transition: all 0.3s ease;
+}
+.expert-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 25px rgba(13,148,136,0.45);
+  background: linear-gradient(90deg, #0d9488, #16a34a);
+}
+</style>
+
+{% endblock  %}
+
+{% block content %}
+<section class="roadmap-section">
+  <div class="roadmap-header">
+    <h1>🌐 Django Professional Roadmap</h1>
+    <p>Master advanced Django concepts, build complex apps, and deploy production-grade systems — this is where you become a pro.</p>
+  </div>
+
+  <div class="path-wrapper">
+    <svg class="roadmap-svg" viewBox="0 0 800 1600" xmlns="http://www.w3.org/2000/svg">
+      <path d="M400 0 
+               C650 150, 150 300, 400 450
+               S650 750, 400 900
+               S150 1150, 400 1300
+               S650 1500, 400 1600" />
+    </svg>
+
+    <div class="topics">
+      <div class="topic">
+        <h4>1️⃣ Django REST Framework (DRF)</h4>
+        <p>Build APIs like a professional — serialization, authentication, permissions, and viewsets.</p>
+        <div class="time">🕓 Time: 10 days</div>
+        <div class="practice">💡 Practice: Build a REST API for your blog app with token authentication.</div>
+      </div>
+
+      <div class="topic">
+        <h4>2️⃣ Authentication & Authorization</h4>
+        <p>Implement custom user models, JWT, social logins, and role-based access control.</p>
+        <div class="time">🕓 Time: 7 days</div>
+        <div class="practice">💡 Practice: Add Google OAuth and custom user permissions in your app.</div>
+      </div>
+
+      <div class="topic">
+        <h4>3️⃣ Advanced ORM Queries</h4>
+        <p>Master annotations, aggregations, prefetch, select_related, and database optimization.</p>
+        <div class="time">🕓 Time: 6 days</div>
+        <div class="practice">💡 Practice: Optimize queries for a dashboard app.</div>
+      </div>
+
+      <div class="topic">
+        <h4>4️⃣ Caching & Performance</h4>
+        <p>Use Redis, cache_page, and query optimization for faster, scalable Django apps.</p>
+        <div class="time">🕓 Time: 5 days</div>
+        <div class="practice">💡 Practice: Cache API responses and test performance gains.</div>
+      </div>
+
+      <div class="topic">
+        <h4>5️⃣ Celery & Asynchronous Tasks</h4>
+        <p>Handle background jobs, emails, and notifications with Celery and Redis.</p>
+        <div class="time">🕓 Time: 5 days</div>
+        <div class="practice">💡 Practice: Add async email sending on user signup.</div>
+      </div>
+
+      <div class="topic">
+        <h4>6️⃣ Testing & CI/CD</h4>
+        <p>Learn Django testing framework, pytest integration, and automate deployments.</p>
+        <div class="time">🕓 Time: 5 days</div>
+        <div class="practice">💡 Practice: Add GitHub Actions for your Django tests.</div>
+      </div>
+
+      <div class="topic">
+        <h4>7️⃣ Deployment & Scalability</h4>
+        <p>Deploy using Docker, Nginx, Gunicorn, and manage scalability with AWS or Render.</p>
+        <div class="time">🕓 Time: 7 days</div>
+        <div class="practice">💡 Practice: Containerize and deploy your final Django project.</div>
+      </div>
+      <div class="text-center mt-5">
+  <a href="{% url 'core:roadmap_expert' %}" class="expert-btn">🌱 Explore Expert Level</a>
+</div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Fade-in animation for roadmap cards
+const topics = document.querySelectorAll(".topic");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.25 });
+
+topics.forEach((topic) => observer.observe(topic));
+</script>
+{% endblock %}

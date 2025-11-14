@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+
+{% block title %}Django Notes - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+.note-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 1.8rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.note-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.note-card h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+.note-card ul {
+    list-style: none;
+    padding-left: 0;
+    color: var(--text-secondary);
+}
+.note-card ul li {
+    margin-bottom: 0.8rem;
+}
+.note-card code {
+    display: block;
+    background: #f5f5f5;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: #e74c3c;
+}
+.badge {
+    background-color: #0c4b33;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+.page-title {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.page-subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Django Notes</h1>
+    <p class="page-subtitle">Comprehensive Django topics from basics to advanced with examples, best practices, and highlighted key concepts.</p>
+
+    <div class="notes-container">
+
+        <!-- Django Basics -->
+        <div class="note-card">
+            <h3>Django Basics <span class="badge">Core</span></h3>
+            <ul>
+                <li><strong>What is Django:</strong> High-level Python web framework for rapid development.</li>
+                <li><strong>Project vs App:</strong>
+                    <code>django-admin startproject mysite</code>
+                    <code>python manage.py startapp blog</code>
+                </li>
+                <li><strong>Settings.py:</strong> Configure database, apps, middleware, templates.</li>
+                <li><strong>urls.py:</strong>
+                    <code>path('blog/', include('blog.urls'))</code>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Models -->
+        <div class="note-card">
+            <h3>Models <span class="badge">Important</span></h3>
+            <ul>
+                <li><strong>Defining Models:</strong>
+                    <code>class Post(models.Model): title = models.CharField(max_length=100)</code>
+                </li>
+                <li><strong>Field Types:</strong> CharField, TextField, IntegerField, DateTimeField, ForeignKey, ManyToManyField.</li>
+                <li><strong>Meta Class:</strong> Customize model behavior (ordering, verbose_name).</li>
+                <li><strong>Querying:</strong>
+                    <code>Post.objects.all()</code>
+                    <code>Post.objects.filter(title__contains='Django')</code>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Views -->
+        <div class="note-card">
+            <h3>Views <span class="badge">Core</span></h3>
+            <ul>
+                <li><strong>Function-based Views (FBV):</strong>
+                    <code>def home(request): return render(request, 'home.html')</code>
+                </li>
+                <li><strong>Class-based Views (CBV):</strong>
+                    <code>from django.views import View</code>
+                    <code>class HomeView(View): def get(self, request): return render(...)</code>
+                </li>
+                <li><strong>Generic Views:</strong> ListView, DetailView, CreateView, UpdateView, DeleteView.</li>
+            </ul>
+        </div>
+
+        <!-- Templates -->
+        <div class="note-card">
+            <h3>Templates <span class="badge">Important</span></h3>
+            <ul>
+                {% verbatim %}
+                <li><strong>Template Syntax:</strong> {{ variable }}, {% tag %}</li>
+                <li><strong>Inheritance:</strong> {% extends "base.html" %} {% block content %} ... {% endblock %}</li>
+                <li><strong>Filters & Tags:</strong> |lower, |upper, {% for item in list %}, {% if %}</li>
+                <li><strong>Static Files:</strong> {% load static %}
+                    <img src="{% static 'img/logo.png' %}">
+                </li>
+                {% endverbatim %}
+            </ul>
+        </div>
+
+        <!-- Forms -->
+        <div class="note-card">
+            <h3>Forms <span class="badge">Core</span></h3>
+            <ul>
+                <li><strong>Forms Module:</strong> django.forms.Form, django.forms.ModelForm</li>
+                <li><strong>Fields & Widgets:</strong> CharField, EmailField, Textarea, Select</li>
+                <li><strong>Validation:</strong> clean_<field>(), clean() for custom validation
+                    <code>def clean_email(self): if not email.endswith("@gmail.com")...</code>
+                </li>
+                <li><strong>Rendering:</strong> {{ form.as_p }}, {{ form.field }} for custom HTML</li>
+            </ul>
+        </div>
+
+        <!-- URL Routing -->
+        <div class="note-card">
+            <h3>URL Routing <span class="badge">Core</span></h3>
+            <ul>
+                {% verbatim %}
+                <li><strong>urls.py:</strong> path('posts/<int:id>/', views.post_detail, name='post_detail')</li>
+                <li><strong>Include:</strong> path('blog/', include('blog.urls'))</li>
+                <li><strong>Reverse URL:</strong> {% url 'post_detail' id=post.id %}</li>
+                {% endverbatim %}
+            </ul>
+        </div>
+
+        <!-- Admin -->
+        <div class="note-card">
+            <h3>Admin <span class="badge">Important</span></h3>
+            <ul>
+                <li><strong>Register Models:</strong> admin.site.register(Post)</li>
+                <li><strong>Customizing:</strong> list_display, search_fields, list_filter
+                    <code>class PostAdmin(admin.ModelAdmin): list_display = ('title','date')</code>
+                </li>
+                <li><strong>Superuser:</strong> python manage.py createsuperuser</li>
+            </ul>
+        </div>
+
+        <!-- Authentication -->
+        <div class="note-card">
+            <h3>Authentication <span class="badge">Important</span></h3>
+            <ul>
+                <li><strong>User Model:</strong> from django.contrib.auth.models import User</li>
+                <li><strong>Login/Logout:</strong> from django.contrib.auth import login, logout</li>
+                <li><strong>Permissions & Groups:</strong> Restrict access based on permissions</li>
+                <li><strong>Decorators:</strong> @login_required, @permission_required</li>
+            </ul>
+        </div>
+
+        <!-- Middleware -->
+        <div class="note-card">
+            <h3>Middleware <span class="badge">Important</span></h3>
+            <ul>
+                <li><strong>Definition:</strong> Middleware processes requests/responses globally before/after views. <span class="badge">Core Concept</span></li>
+                <li><strong>Request Phase:</strong> Runs before views; can modify request or block it.</li>
+                <li><strong>Response Phase:</strong> Runs after view returns; can modify response headers, cookies, etc.</li>
+                <li><strong>Exception Handling:</strong> Middleware can catch and handle exceptions globally.</li>
+                <li><strong>Built-in Middleware:</strong>
+                    <ul>
+                        <li>AuthenticationMiddleware <span class="badge">Auth</span></li>
+                        <li>SessionMiddleware <span class="badge">Sessions</span></li>
+                        <li>SecurityMiddleware <span class="badge">Security</span></li>
+                        <li>CommonMiddleware <span class="badge">Core</span></li>
+                        <li>CsrfViewMiddleware <span class="badge">Security</span></li>
+                    </ul>
+                </li>
+                <li><strong>Custom Middleware:</strong>
+                    <code>
+                    class MyMiddleware:<br>
+                    &nbsp;&nbsp;def __init__(self, get_response): self.get_response = get_response<br>
+                    &nbsp;&nbsp;def __call__(self, request):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;# before view<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;response = self.get_response(request)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;# after view<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return response
+                    </code>
+                </li>
+                <li><strong>Execution Order:</strong> Top-down for requests, bottom-up for responses. <span class="badge">Key</span></li>
+                <li><strong>Best Practices:</strong> Keep lightweight, avoid business logic, test separately, use for cross-cutting concerns.</li>
+            </ul>
+        </div>
+
+        <!-- Advanced Topics -->
+        <div class="note-card">
+            <h3>Advanced Topics <span class="badge">Advanced</span></h3>
+            <ul>
+                <li><strong>Signals:</strong> Decoupled notifications when events occur.
+                    <ul>
+                        <li>pre_save / post_save → Trigger before/after model is saved</li>
+                        <li>pre_delete / post_delete → Trigger before/after deletion</li>
+                        <li>m2m_changed → Trigger on ManyToManyField changes</li>
+                    </ul>
+                    <strong>Example:</strong>
+                    <code>
+                    from django.db.models.signals import post_save<br>
+                    from django.dispatch import receiver<br>
+                    from myapp.models import Post<br><br>
+                    @receiver(post_save, sender=Post)<br>
+                    def notify_admin(sender, instance, created, **kwargs):<br>
+                    &nbsp;&nbsp;if created: print("New Post created!")<br>
+                    </code>
+                    <ul>
+                        <li>Best Practices: Decouple apps, avoid heavy logic, test signals.</li>
+                    </ul>
+                </li>
+                <li><strong>Class-based Generic Views:</strong> ListView, DetailView, CreateView, UpdateView, DeleteView</li>
+                <li><strong>Django REST Framework (DRF):</strong>
+                    <ul>
+                        <li>Serializers → Convert model instances to JSON</li>
+                        <li>ViewSets → Combine CRUD operations</li>
+                        <li>Routers → Generate URL patterns</li>
+                        <li>Authentication → Token, JWT, Session</li>
+                    </ul>
+                </li>
+                <li><strong>Asynchronous Views:</strong> <code>async def my_view(request): ...</code></li>
+                <li><strong>Caching:</strong>
+                    <ul>
+                        <li>LocMemCache → Local memory</li>
+                        <li>Redis / Memcached → High-performance</li>
+                        <li>Template fragment caching → Cache partial templates</li>
+                    </ul>
+                </li>
+                <li><strong>Testing:</strong>
+                    <ul>
+                        <li>django.test.TestCase → Base class</li>
+                        <li>client.get(), client.post() → Simulate requests</li>
+                        <li>assertContains, assertRedirects → Validate responses</li>
+                    </ul>
+                </li>
+                <li><strong>Deployment:</strong>
+                    <ul>
+                        <li>WSGI / ASGI → Python web server interface</li>
+                        <li>Gunicorn → WSGI server</li>
+                        <li>Nginx / Apache → Reverse proxy</li>
+                        <li>Static/media file handling</li>
+                    </ul>
+                </li>
+                <li><strong>Context Processors:</strong> Add global template variables</li>
+                <li><strong>Custom Template Tags & Filters:</strong>
+                    <ul>
+                        <li>Simple tags → Return values</li>
+                        <li>Inclusion tags → Render template snippet</li>
+                        <li>Filters → Modify data before rendering</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Database & Migrations -->
+        <div class="note-card">
+            <h3>Database & Migrations <span class="badge">Core</span></h3>
+            <ul>
+                <li><strong>Migrations:</strong>
+                    <code>python manage.py makemigrations</code>
+                    <code>python manage.py migrate</code>
+                </li>
+                <li><strong>Inspect DB:</strong> python manage.py dbshell</li>
+                <li><strong>Custom SQL:</strong> Use RunSQL in migrations</li>
+                <li><strong>Model Relationships:</strong>
+                    <ul>
+                        <li>OneToOneField → One-to-one</li>
+                        <li>ForeignKey → One-to-many</li>
+                        <li>ManyToManyField → Many-to-many</li>
+                    </ul>
+                </li>
+                <li><strong>QuerySets & Managers:</strong> Filter, annotate, aggregate, custom managers</li>
+            </ul>
+        </div>
+
+        <!-- Static & Media -->
+        <div class="note-card">
+            <h3>Static & Media <span class="badge">Core</span></h3>
+            <ul>
+                <li><strong>Static Files:</strong> CSS, JS, images in STATICFILES_DIRS</li>
+                <li><strong>Media Files:</strong>
+                    <code>MEDIA_URL = '/media/'</code>
+                    <code>MEDIA_ROOT = os.path.join(BASE_DIR, 'media')</code>
+                </li>
+                <li><strong>Serving in Dev:</strong> urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)</li>
+                <li><strong>Best Practices:</strong> Use whitenoise or CDN for production static files</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

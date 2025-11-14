@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Python Compiler{% endblock %}
+
+{% block extra_css %}
+<!-- CodeMirror CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/theme/dracula.min.css">
+<style>
+/* Modern CodeMirror look */
+.CodeMirror {
+    height: 300px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #282a36; /* match dracula theme */
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h1>Python Code Compiler</h1>
+    <form id="codeForm" method="POST">
+        {% csrf_token %}
+        <textarea name="code" id="code">print("Hello Django")</textarea>
+        <button type="submit" class="btn btn-primary mt-2">Run Code</button>
+    </form>
+
+    <h3 class="mt-4">Output:</h3>
+    <pre id="output" class="p-3 bg-dark text-success rounded" style="overflow-x:auto;"></pre>
+</div>
+
+<!-- CodeMirror JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/mode/python/python.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Initialize CodeMirror
+    const editor = CodeMirror.fromTextArea(document.getElementById("code"), {
+        mode: "python",
+        theme: "dracula",
+        lineNumbers: true,
+        matchBrackets: true,
+        autoCloseBrackets: true,
+        indentUnit: 4,
+        tabSize: 4
+    });
+
+    const form = document.getElementById("codeForm");
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData();
+        formData.append("code", editor.getValue()); // get code from CodeMirror
+
+        try {
+            const response = await fetch("{% url 'compilers:run_code' %}", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}"
+                }
+            });
+
+            const data = await response.json();
+            document.getElementById("output").textContent = data.output;
+
+        } catch (err) {
+            console.error("Fetch error:", err);
+            document.getElementById("output").textContent = "Error contacting server.";
+        }
+    });
+});
+</script>
+{% endblock %}
+
+
+

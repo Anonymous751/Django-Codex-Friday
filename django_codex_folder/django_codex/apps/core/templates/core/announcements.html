@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Announcements - Django Codex{% endblock %}
+
+{% block content %}
+<style>
+/* === PAGE BASE === */
+body {
+  background-color: #f9fafb;
+  color: #333;
+}
+
+.announcements-wrapper {
+  margin-top: 90px; /* matches sticky navbar height */
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* === HEADER SECTION === */
+.page-header {
+  text-align: center;
+  padding: 60px 0 50px;
+  background: linear-gradient(135deg, #0C4B33, #117A55);
+  color: white;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.page-header h1 {
+  font-weight: 700;
+  font-size: 2.4rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* === ANNOUNCEMENT CARDS === */
+.announcements-container {
+  max-width: 1150px;
+  margin: 60px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 35px;
+  padding: 0 25px;
+}
+
+.announcement-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  padding: 35px 28px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.announcement-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(135deg, #0C4B33, #117A55);
+  border-radius: 16px 0 0 16px;
+}
+
+.announcement-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* === TITLE + CONTENT === */
+.announcement-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0C4B33;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.announcement-date {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.announcement-content {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+
+/* === ANIMATION === */
+.announcement-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.announcement-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease-out;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 40px 20px;
+  }
+  .announcement-card {
+    padding: 25px;
+  }
+  .announcement-title {
+    font-size: 1.2rem;
+  }
+}
+</style>
+
+<div class="announcements-wrapper">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1>📢 Announcements</h1>
+    <p>Stay updated with the latest news, features, and community events from Django Codex.</p>
+  </div>
+
+  <!-- Announcement Cards -->
+  <div class="announcements-container">
+    <div class="announcement-card">
+      <span class="badge">Update</span>
+      <h3 class="announcement-title">🚀 Django 5.1 Released!</h3>
+      <p class="announcement-date">Published: Nov 10, 2025</p>
+      <p class="announcement-content">
+        Django 5.1 introduces improved async ORM performance, built-in PostgreSQL JSON indexing, and better security practices.
+        Upgrade your projects today and experience smoother database interactions.
+      </p>
+    </div>
+
+    <div class="announcement-card">
+      <span class="badge">Event</span>
+      <h3 class="announcement-title">🎓 Django Codex Live Webinar</h3>
+      <p class="announcement-date">Published: Nov 3, 2025</p>
+      <p class="announcement-content">
+        Join our live webinar on <b>“Building Full Stack Apps with Django + React”</b>.
+        Learn integration techniques and best practices. Registration is free for all learners!
+      </p>
+    </div>
+
+    <div class="announcement-card">
+      <span class="badge">New Feature</span>
+      <h3 class="announcement-title">💡 Course Progress Tracker</h3>
+      <p class="announcement-date">Published: Oct 25, 2025</p>
+      <p class="announcement-content">
+        We’ve added a <b>Course Progress Tracker</b> so you can monitor your learning journey,
+        mark lessons as complete, and earn badges as you advance through your Django courses.
+      </p>
+    </div>
+
+    <div class="announcement-card">
+      <span class="badge">Community</span>
+      <h3 class="announcement-title">❤️ Thanks for 10K Learners!</h3>
+      <p class="announcement-date">Published: Oct 10, 2025</p>
+      <p class="announcement-content">
+        Our Django Codex family just hit <b>10,000 learners</b> worldwide!  
+        Thank you for your love, passion, and support. Keep learning, keep building. 💚
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// === Fade-in Animation on Scroll ===
+const cards = document.querySelectorAll(".announcement-card");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.2 });
+
+cards.forEach((card) => observer.observe(card));
+</script>
+{% endblock %}

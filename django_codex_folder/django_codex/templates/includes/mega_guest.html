@@ -1,0 +1,50 @@
+<div class="row gy-3">
+
+  <!-- Home Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Home <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url 'core:homepage' %}" class="mega-link">Main Homepage</a></li>
+      <li><a href="{%url 'core:announcements' %}" class="mega-link">Announcements <span class="badge bg-danger ms-2">New</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Courses Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Courses <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url 'core:courses' %}" class="mega-link">Courses</a></li>
+      <li><a href="#" class="mega-link"> Become an Instructor</a></li>
+      <li><a href="#" class="mega-link">Learning Paths</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Tutorials Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Tutorials <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url "core:python_refresher" %}" class="mega-link">Python Refresher</a></li>
+      <li><a href="{% url 'core:django_tutorials' %}" class="mega-link">Django Tutorials</a></li>
+    </ul>
+  </div>
+
+  <!-- About & Contact Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      About & Contact <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url 'core:about_us' %}" class="mega-link">About Us</a></li>
+      <li><a href="{% url 'core:contact' %}" class="mega-link">Contact</a></li>
+      <li><a href="{% url 'core:faq' %}" class="mega-link">FAQ</a></li>
+    </ul>
+  </div>
+
+</div>

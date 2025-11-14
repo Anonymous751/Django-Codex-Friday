@@ -1,0 +1,64 @@
+<div class="row gy-3">
+
+  <!-- Home Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Home <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url 'core:homepage' %}" class="mega-link">Main Homepage</a></li>
+      <li><a href="#" class="mega-link">User Dashboard</a></li>
+      <li><a href="#" class="mega-link">Announcements <span class="badge bg-info ms-2">New</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Courses Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Courses <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="#" class="mega-link">All Courses</a></li>
+      <li><a href="#" class="mega-link">Paid Courses <span class="badge bg-warning ms-2">Popular</span></a></li>
+      <li><a href="#" class="mega-link">Free Courses</a></li>
+      <li><a href="#" class="mega-link">Top Rated <i class="fa-solid fa-star text-warning ms-1"></i></a></li>
+      <li><a href="#" class="mega-link">New Releases <span class="badge bg-success ms-2">New</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Playground Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Playground <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url 'compilers:index' %}" class="mega-link">Python Code Compiler </a></li>
+      <li><a href="{% url 'compilers:index_django' %}" class="mega-link">Django Code Compiler</a></li>
+      <li><a href="#" class="mega-link">Project Sandbox</a></li>
+      <li><a href="#" class="mega-link">Code Challenges <span class="badge bg-danger ms-2">Hot</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Tutorials & Notes Card -->
+  <div class="col-12 col-md-3">
+    <h6 class="fw-bold mb-2 d-flex justify-content-between align-items-center">
+      Tutorials <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url "core:python_refresher" %}" class="mega-link">Python Refresher</a></li>
+      <li><a href="{% url 'core:django_tutorials' %}" class="mega-link">Django Tutorials</a></li>
+      <li><a href="{% url 'core:django_projects' %}" class="mega-link">Full Stack Projects</a></li>
+      <li><a href="{% url 'core:api_tutorials' %}" class="mega-link">API Tutorials <span class="badge bg-info ms-2">New</span></a></li>
+    </ul>
+    <h6 class="fw-bold mt-3 mb-2 d-flex justify-content-between align-items-center">
+      Notes <i class="fa-solid fa-plus d-md-none toggle-icon"></i>
+    </h6>
+    <ul class="list-unstyled small">
+      <li><a href="{% url 'core:python_notes' %}" class="mega-link">Python Notes</a></li>
+      <li><a href="{% url 'core:django_notes' %}" class="mega-link">Django Notes</a></li>
+      <li><a href="{% url 'core:tips_tricks' %}" class="mega-link">Tips & Tricks</a></li>
+      <li><a href="{% url 'core:cheatsheets' %}" class="mega-link">Cheat Sheets <span class="badge bg-success ms-2">Popular</span></a></li>
+    </ul>
+  </div>
+
+</div>

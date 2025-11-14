@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Django Roadmap – Expert Level | Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+/* === BASE === */
+.roadmap-expert {
+  background: linear-gradient(180deg, #ecfdf5 0%, #e0f2fe 100%);
+  padding: 80px 20px 150px;
+  overflow-x: hidden;
+}
+
+/* === HEADER === */
+.roadmap-header {
+  text-align: center;
+  margin-bottom: 80px;
+  animation: fadeInDown 1s ease forwards;
+}
+.roadmap-header h1 {
+  font-size: 3rem;
+  color: #0f172a;
+  font-weight: 800;
+}
+.roadmap-header p {
+  max-width: 750px;
+  margin: 12px auto;
+  color: #334155;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* === TIMELINE CONTAINER === */
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* === DIAGONAL LINE === */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, #0d9488 0%, #16a34a 100%);
+  transform: skewX(-10deg);
+  box-shadow: 0 0 25px rgba(22,163,74,0.3);
+  animation: glowLine 4s ease-in-out infinite alternate;
+}
+@keyframes glowLine {
+  from { opacity: 0.7; box-shadow: 0 0 10px rgba(22,163,74,0.2); }
+  to { opacity: 1; box-shadow: 0 0 30px rgba(22,163,74,0.5); }
+}
+
+/* === CARD STYLE === */
+.timeline-card {
+  position: relative;
+  width: 420px;
+  background: white;
+  border-radius: 20px;
+  padding: 30px 35px;
+  margin: 70px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.7s ease;
+  z-index: 2;
+}
+.timeline-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.timeline-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(13,148,136,0.3);
+}
+
+/* === DOTS & CONNECTORS === */
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #16a34a, #064e3b);
+  box-shadow: 0 0 25px rgba(34,197,94,0.6);
+  animation: pulse 2.5s infinite ease-in-out;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* === LEFT / RIGHT ALIGNMENT === */
+.timeline-card:nth-child(odd) {
+  align-self: flex-start;
+  transform-origin: left;
+}
+.timeline-card:nth-child(odd)::before {
+  right: -80px;
+}
+.timeline-card:nth-child(even) {
+  align-self: flex-end;
+  transform-origin: right;
+}
+.timeline-card:nth-child(even)::before {
+  left: -80px;
+}
+
+/* === TEXT === */
+.timeline-card h4 {
+  font-size: 1.3rem;
+  color: #064e3b;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.timeline-card p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.timeline-card .time {
+  color: #0d9488;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.timeline-card .practice {
+  color: #64748b;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === RESPONSIVE === */
+@media(max-width: 992px) {
+  .timeline::before {
+    left: 10px;
+    transform: none;
+  }
+  .timeline-card,
+  .timeline-card:nth-child(odd),
+  .timeline-card:nth-child(even) {
+    align-self: flex-start;
+    margin-left: 40px;
+    width: calc(100% - 60px);
+  }
+  .timeline-card::before {
+    left: -50px !important;
+    right: auto !important;
+  }
+}
+</style>
+
+{% endblock  %}
+
+{% block content %}
+<section class="roadmap-expert">
+  <div class="roadmap-header">
+    <h1 class="font-bold">🚀 Django Expert Roadmap</h1>
+    <p>Step into real-world mastery — scaling, performance tuning, microservices, and deployment excellence.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-card">
+      <h4>1️⃣ Enterprise Architecture</h4>
+      <p>Understand Domain-Driven Design, modular services, and high-level app organization for enterprise systems.</p>
+      <div class="time">🕓 Time: 7 days</div>
+      <div class="practice">💡 Practice: Refactor your project into a modular DDD structure.</div>
+    </div>
+
+    <div class="timeline-card">
+      <h4>2️⃣ Asynchronous Django</h4>
+      <p>Use async views, channels, WebSockets, and background tasks with Celery or Redis Streams.</p>
+      <div class="time">🕓 Time: 6 days</div>
+      <div class="practice">💡 Practice: Add async notifications or a live chat module.</div>
+    </div>
+
+    <div class="timeline-card">
+      <h4>3️⃣ Distributed Systems</h4>
+      <p>Integrate message brokers like RabbitMQ, Kafka, and service-to-service communication patterns.</p>
+      <div class="time">🕓 Time: 6 days</div>
+      <div class="practice">💡 Practice: Implement async task queue using Celery + Redis.</div>
+    </div>
+
+    <div class="timeline-card">
+      <h4>4️⃣ API Gateways & GraphQL</h4>
+      <p>Use GraphQL with Strawberry or Ariadne and central API gateways for multi-service coordination.</p>
+      <div class="time">🕓 Time: 5 days</div>
+      <div class="practice">💡 Practice: Build a GraphQL endpoint aggregating multiple Django APIs.</div>
+    </div>
+
+    <div class="timeline-card">
+      <h4>5️⃣ Performance Optimization</h4>
+      <p>Optimize database queries, caching, querysets, and use Redis/Memcached efficiently.</p>
+      <div class="time">🕓 Time: 5 days</div>
+      <div class="practice">💡 Practice: Measure and reduce response times using Django Debug Toolbar.</div>
+    </div>
+
+    <div class="timeline-card">
+      <h4>6️⃣ Deployment Excellence</h4>
+      <p>Automate with Docker, CI/CD, load balancing, and deploy with zero downtime on AWS/GCP.</p>
+      <div class="time">🕓 Time: 7 days</div>
+      <div class="practice">💡 Practice: Build a multi-stage Docker pipeline for production.</div>
+    </div>
+
+    <div class="timeline-card">
+      <h4>7️⃣ Monitoring & Scaling</h4>
+      <p>Setup observability using Prometheus, Grafana, and Sentry to monitor performance & logs.</p>
+      <div class="time">🕓 Time: 4 days</div>
+      <div class="practice">💡 Practice: Integrate Grafana dashboards for metrics visualization.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Scroll reveal animation for expert roadmap
+const cards = document.querySelectorAll('.timeline-card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.25 });
+cards.forEach(card => observer.observe(card));
+</script>
+{% endblock %}

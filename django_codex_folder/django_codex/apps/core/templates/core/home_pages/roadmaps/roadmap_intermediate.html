@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Intermediate Django Roadmap - Django Codex{% endblock %}
+
+{% block content %}
+<section class="intermediate-roadmap container py-5">
+  <h2 class="text-center mb-3 fw-bold">Intermediate Django Roadmap</h2>
+  <p class="text-center text-secondary mb-5">
+    Now that you know the basics, let’s level up!  
+    Master forms, authentication, CRUD, and class-based views — your stepping stone to professional Django.
+  </p>
+
+  <!-- Animated Curvy Path -->
+  <div class="roadmap-path">
+    <svg viewBox="0 0 1200 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="roadGradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0C4B33" />
+          <stop offset="100%" stop-color="#16a34a" />
+        </linearGradient>
+      </defs>
+      <path d="M0,120 Q300,30 600,120 T1200,120" />
+    </svg>
+  </div>
+
+  <!-- Topics Timeline -->
+  <div class="timeline">
+    
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <i class="bi bi-ui-checks-grid"></i>
+        <h5>Forms & Validation</h5>
+        <p>Learn Django Forms, ModelForms, custom validations, and clean methods.<br>
+          🕒 <strong>~1 week</strong><br>
+          💪 <strong>Practice:</strong> Registration form with validations
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <i class="bi bi-person-lock"></i>
+        <h5>Authentication & Authorization</h5>
+        <p>Implement login/logout, user registration, permissions, and groups.<br>
+          🕒 <strong>~1 week</strong><br>
+          💪 <strong>Practice:</strong> Custom User Dashboard
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <i class="bi bi-pencil-square"></i>
+        <h5>CRUD Operations</h5>
+        <p>Create, Read, Update, and Delete using both function and class-based views.<br>
+          🕒 <strong>~1.5 weeks</strong><br>
+          💪 <strong>Practice:</strong> To-Do or Notes app
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <i class="bi bi-columns-gap"></i>
+        <h5>Class-Based Views (CBVs)</h5>
+        <p>Learn CBV structure, mixins, and generic views to simplify logic.<br>
+          🕒 <strong>~1 week</strong><br>
+          💪 <strong>Practice:</strong> CRUD app using CBVs
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <i class="bi bi-cloud-arrow-up"></i>
+        <h5>Static & Media Files</h5>
+        <p>Organize and serve static files, user uploads, and media efficiently.<br>
+          🕒 <strong>~3 days</strong><br>
+          💪 <strong>Practice:</strong> Portfolio or Image upload project
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="#" class="next-btn">Next → Professional Level</a>
+  </div>
+
+</section>
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+.intermediate-roadmap {
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-path svg path {
+  stroke: url(#roadGradient);
+  stroke-width: 5;
+  fill: none;
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: drawPath 3s ease-in-out forwards;
+}
+
+@keyframes drawPath {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 3rem 0;
+  padding: 1rem 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #0C4B33, #16a34a);
+  transform: translateX(-50%);
+  animation: growLine 3s ease-in-out forwards;
+  border-radius: 2px;
+}
+
+@keyframes growLine {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 1.5rem 2rem;
+}
+
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-item.right {
+  left: 50%;
+}
+
+.timeline-content {
+  background: #f0fdf4;
+  border: 2px solid #0C4B33;
+  border-radius: 16px;
+  padding: 1.5rem;
+  color: #0C4B33;
+  position: relative;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 10px rgba(12, 75, 51, 0.1);
+}
+
+.timeline-content:hover {
+  background: linear-gradient(135deg, #0C4B33, #16a34a);
+  color: #fff;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(12, 75, 51, 0.3);
+}
+
+.timeline-content i {
+  font-size: 1.8rem;
+  color: #16a34a;
+  transition: color 0.3s ease;
+}
+
+.timeline-content:hover i {
+  color: #fff;
+}
+
+/* Circles on timeline */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 3px solid #0C4B33;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.timeline-item.left::before {
+  right: -10px;
+}
+
+.timeline-item.right::before {
+  left: -10px;
+}
+
+/* Button */
+.next-btn {
+  display: inline-block;
+  background: #0C4B33;
+  color: #fff;
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.next-btn:hover {
+  background: #16a34a;
+  transform: translateY(-3px);
+}
+
+
+</style>
+{% endblock  %}

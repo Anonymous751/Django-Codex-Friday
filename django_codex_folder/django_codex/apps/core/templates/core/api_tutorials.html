@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}API Tutorials — Django, DRF & Channels | Django Codex{% endblock %}
+
+{% block content %}
+<div class="container api-tutorials-section py-5">
+  <h1 class="text-center mb-4" style="color: var(--text-primary)">API Tutorials — Django, DRF & Channels</h1>
+  <p class="text-center small mb-5">
+    Step-by-step API tutorials for building REST and real-time applications with Django, Django REST Framework, and Django Channels.
+  </p>
+
+  <!-- Tutorial 1: Basic DRF CRUD API -->
+  <div class="row align-items-center g-4 api-card-row mb-5">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/drf_1.png' %}" alt="Blog API" class="api-img rounded-4 shadow-sm">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">Blog CRUD API (DRF)</h3>
+      <p class="text-secondary mb-2">
+        Learn to build a CRUD API for a blog application with DRF. This tutorial covers:
+      </p>
+      <ul class="text-secondary mb-2">
+        <li>Models and serializers</li>
+        <li>ModelViewSets and routers</li>
+        <li>List, Create, Retrieve, Update, Delete endpoints</li>
+      </ul>
+      <p class="small text-muted">
+        Example endpoints:<br>
+        GET /api/posts/ | POST /api/posts/ | GET /api/posts/&lt;id&gt;/ | PUT /api/posts/&lt;id&gt;/ | DELETE /api/posts/&lt;id&gt;
+      </p>
+    </div>
+  </div>
+
+  <!-- Tutorial 2: Authenticated API with JWT -->
+  <div class="row align-items-center g-4 api-card-row mb-5">
+    <div class="col-md-6 order-md-2 text-center">
+      <img src="{% static 'images/drf_2.png' %}" alt="JWT API" class="api-img rounded-4 shadow-sm">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">JWT Auth API</h3>
+      <p class="text-secondary mb-2">
+        Secure your DRF APIs with JWT authentication. This tutorial explains:
+      </p>
+      <ul class="text-secondary mb-2">
+        <li>SimpleJWT setup</li>
+        <li>Access and refresh tokens</li>
+        <li>Protecting endpoints and sending Authorization headers</li>
+      </ul>
+      <p class="small text-muted">
+        Example endpoints:<br>
+        POST /api/token/ | POST /api/token/refresh/ | GET /api/posts/ (Authorization required)
+      </p>
+    </div>
+  </div>
+
+  <!-- Tutorial 3: Real-time Chat with Django Channels -->
+  <div class="row align-items-center g-4 api-card-row mb-5">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/django_channels.webp' %}" alt="Django Channels" class="api-img rounded-4 shadow-sm">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">Real-time Chat API (Channels)</h3>
+      <p class="text-secondary mb-2">
+        Learn to implement WebSocket-powered real-time features using Django Channels:
+      </p>
+      <ul class="text-secondary mb-2">
+        <li>WebSocket routing</li>
+        <li>Consumers for chat messages</li>
+        <li>Integrating Channels with DRF for authentication</li>
+        <li>Broadcasting messages to connected users</li>
+      </ul>
+      <p class="small text-muted">
+        Example endpoints:<br>
+        ws://localhost:8000/ws/chat/room_name/ (WebSocket) | REST API for chat history: GET /api/chats/
+      </p>
+    </div>
+  </div>
+
+  <!-- Tutorial 4: Filtering, Pagination & Search -->
+  <div class="row align-items-center g-4 api-card-row mb-5">
+    <div class="col-md-6 order-md-2 text-center">
+      <img src="{% static 'images/django_channels_filteration_pagination.png' %}" alt="Filtering & Pagination" class="api-img rounded-4 shadow-sm">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">Filtering, Pagination & Search</h3>
+      <p class="text-secondary mb-2">
+        Enhance your DRF APIs for production-ready projects:
+      </p>
+      <ul class="text-secondary mb-2">
+        <li>django-filter for query parameters</li>
+        <li>Pagination using PageNumberPagination</li>
+        <li>Search filters with SearchFilter</li>
+      </ul>
+      <p class="small text-muted">
+        Example: GET /api/posts/?search=django&page=2
+      </p>
+    </div>
+  </div>
+
+  <!-- Tutorial 5: React + DRF Integration -->
+  <div class="row align-items-center g-4 api-card-row mb-5">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/django_react.png' %}" alt="React DRF Integration" class="api-img rounded-4 shadow-sm">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">Frontend Integration (React + DRF)</h3>
+      <p class="text-secondary mb-2">
+        Learn how to consume your DRF API with a React frontend:
+      </p>
+      <ul class="text-secondary mb-2">
+        <li>Fetching data with `fetch` or Axios</li>
+        <li>Submitting forms to DRF endpoints</li>
+        <li>Handling authentication tokens (JWT / cookie)</li>
+      </ul>
+      <p class="small text-muted">
+        Example: fetch('/api/posts/', { headers: { 'Authorization': `Bearer ${token}` } })
+      </p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.api-tutorials-section {
+  padding: 60px 20px;
+}
+
+.api-card-row {
+  background-color: var(--card-bg);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.api-card-row:hover {
+  transform: translateY(-3px);
+  transition: transform .2s ease;
+}
+
+.api-card-row h3 {
+  font-size: 1.6rem;
+  color: var(--primary-color);
+}
+
+.api-card-row p,
+.api-card-row ul {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.api-card-row ul li {
+  margin-bottom: 4px;
+}
+
+.api-img {
+  width: 450px;
+  height: 450px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+@media(max-width:768px) {
+  .api-card-row {
+    flex-direction: column !important;
+    text-align: center;
+  }
+  .api-card-row .col-md-6 {
+    order: unset !important;
+  }
+  .api-img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 12px;
+  }
+}
+</style>
+{% endblock %}

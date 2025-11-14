@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Register | Django Codex{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="card shadow-lg mx-auto p-5" style="max-width: 650px; border-radius: 20px; background: #ffffff;">
+
+    <h2 class="text-center fw-bold mb-2">Create Your Django-Codex Account</h2>
+    <p class="text-center text-muted mb-4">Join the community and start your Django journey!</p>
+
+    <form id="registerForm" method="POST" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      <!-- Account Information -->
+      <h5 class="fw-semibold mb-3 text-success">Account Information</h5>
+      {% for field in user_form %}
+      <div class="mb-4 position-relative">
+        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+        <div class="position-relative">
+          {% if field.name == 'first_name' %}
+            <i class="fa-solid fa-user input-icon"></i>
+            {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true"|attr:"pattern:[A-Za-z]{2,}" }}
+            <div class="fixed-feedback">Please enter your first name (at least 2 letters).</div>
+          {% elif field.name == 'last_name' %}
+            <i class="fa-solid fa-user input-icon"></i>
+            {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true"|attr:"pattern:[A-Za-z]{2,}" }}
+            <div class="fixed-feedback">Please enter your last name (at least 2 letters).</div>
+          {% elif field.name == 'username' %}
+            <i class="fa-solid fa-user-circle input-icon"></i>
+            {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true"|attr:"minlength:3" }}
+            <div class="fixed-feedback">Username must be at least 3 characters.</div>
+          {% elif field.name == 'email' %}
+            <i class="fa-solid fa-envelope input-icon"></i>
+            {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true"|attr:"type:email" }}
+            <div class="fixed-feedback">Please enter a valid email address.</div>
+          {% elif field.name in 'password confirm_password' %}
+            <i class="fa-solid fa-lock input-icon"></i>
+            {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true"|attr:"minlength:6"|attr:"type:password" }}
+            <div class="fixed-feedback">Password must be at least 6 characters.</div>
+          {% else %}
+            {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true" }}
+          {% endif %}
+        </div>
+        <small class="text-danger">{{ field.errors }}</small>
+      </div>
+      {% endfor %}
+
+      <hr class="my-4">
+
+      <!-- Profile Details -->
+      <h5 class="fw-semibold mb-3 text-success">Profile Details</h5>
+      {% for field in profile_form %}
+        {% if field.name == 'hobbies' %}
+          <div class="mb-4">
+            <label class="form-label fw-semibold">{{ field.label }} <small class="text-muted">(optional)</small></label>
+            <div class="d-flex flex-wrap gap-3">
+              {% for checkbox in field %}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="{{ checkbox.name }}" value="{{ checkbox.choice_value }}" id="{{ checkbox.id_for_label }}" {% if checkbox.choice_value in field.value %}checked{% endif %}>
+                  <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                </div>
+              {% endfor %}
+            </div>
+            <small class="text-danger">{{ field.errors }}</small>
+          </div>
+        {% else %}
+          <div class="mb-4 position-relative">
+            <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+            <div class="position-relative">
+              {% if field.name == 'age' %}
+                <i class="fa-solid fa-calendar input-icon"></i>
+                {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true"|attr:"type:number"|attr:"min:1"|attr:"max:120" }}
+                <div class="fixed-feedback">Enter a valid age between 1 and 120.</div>
+              {% elif field.name == 'city' %}
+                <i class="fa-solid fa-city input-icon"></i>
+                {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true" }}
+                <div class="fixed-feedback">City is required.</div>
+              {% elif field.name == 'state' %}
+                <i class="fa-solid fa-map-marker-alt input-icon"></i>
+                {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"required:true" }}
+                <div class="fixed-feedback">State is required.</div>
+              {% elif field.name == 'gender' %}
+                <i class="fa-solid fa-venus-mars input-icon"></i>
+                {{ field|add_class:"form-select rounded-pill ps-5"|attr:"required:true" }}
+                <div class="fixed-feedback">Select a gender.</div>
+              {% elif field.name == 'profile_picture' %}
+                <i class="fa-solid fa-image input-icon"></i>
+                {{ field|add_class:"form-control ps-5 rounded-pill"|attr:"accept:image/*" }}
+              {% elif field.name == 'bio' %}
+                {{ field|add_class:"form-control ps-3"|attr:"required:true" }}
+                <div class="fixed-feedback">Bio cannot be empty.</div>
+              {% endif %}
+            </div>
+            <small class="text-danger">{{ field.errors }}</small>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <button type="submit" class="btn btn-success rounded-pill w-100 py-2 mt-4 fw-bold">Register</button>
+
+      <div class="text-center mt-4">
+        <p class="text-muted">Already have an account? <a href="{% url 'accounts:login' %}" class="text-decoration-none">Log In</a></p>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<style>
+  .form-control, .form-select { padding-left: 2.5rem !important; border-width: 1.5px; transition: 0.3s; }
+  .form-control:focus, .form-select:focus { border-color: #28a745 !important; box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25); }
+  .form-control.is-invalid { border-color: #dc3545 !important; box-shadow: 0 0 0 0.2rem rgba(220,53,69,0.25); }
+  .fixed-feedback { margin-left:10px; margin-top:4px; color:#dc3545; font-size:0.875rem; visibility:hidden; }
+  .form-control.is-invalid + .fixed-feedback { visibility: visible; }
+  .input-icon { position: absolute; top:30%; left:15px; transform:translateY(-50%); font-size:1rem; pointer-events:none; color:#6c757d; }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('registerForm');
+  const password = document.getElementById('id_password');
+  const confirmPassword = document.getElementById('id_confirm_password');
+
+  form.addEventListener('submit', function(e) {
+    let valid = true;
+    const inputs = form.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => input.classList.remove('is-invalid'));
+
+    // Validate inputs
+    inputs.forEach(input => {
+      if(!input.checkValidity()) {
+        input.classList.add('is-invalid');
+        valid = false;
+      }
+    });
+
+    // Confirm password match
+    if(password.value !== confirmPassword.value) {
+      confirmPassword.classList.add('is-invalid');
+      valid = false;
+    }
+
+    if(!valid) e.preventDefault();
+  });
+});
+</script>
+{% endblock %}

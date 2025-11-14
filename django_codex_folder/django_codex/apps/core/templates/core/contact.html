@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Django Codex{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7 col-md-9">
+    <div class="card p-4 shadow-sm">
+      <h3 class="mb-4">Contact / Enquiry Form</h3>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          {{ form.name.label_tag }}
+          {{ form.name }}
+          {% if form.name.errors %}
+            <div class="text-danger small">{{ form.name.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.email.label_tag }}
+          {{ form.email }}
+          {% if form.email.errors %}
+            <div class="text-danger small">{{ form.email.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.subject.label_tag }}
+          {{ form.subject }}
+          {% if form.subject.errors %}
+            <div class="text-danger small">{{ form.subject.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.message.label_tag }}
+          {{ form.message }}
+          {% if form.message.errors %}
+            <div class="text-danger small">{{ form.message.errors }}</div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+/* === COLOR VARIABLES === */
+
+/* Light Mode */
+:root {
+  --primary-color: #0C4B33;
+  --bg-color: #ffffff;
+  --card-bg: #f8f9fa;
+  --text-primary: #1b1b1b;
+  --text-secondary: #495057;
+  --link-color: #0C4B33;
+  --link-hover: #074224;
+  --btn-primary-bg: #0C4B33;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #074224;
+  --btn-secondary-bg: #6c757d;
+  --btn-secondary-text: #ffffff;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  --primary-color: #0C4B33;
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #c0c0c0;
+  --link-color: #0C4B33;
+  --link-hover: #26a273;
+  --btn-primary-bg: #0C4B33;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #26a273;
+  --btn-secondary-bg: #343a40;
+  --btn-secondary-text: #ffffff;
+}
+
+/* === USAGE STYLES === */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.card {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--link-color);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+
+/* === ALERT COLOR FIX === */
+.alert-success {
+  background-color: #d4edda !important;
+  color: #155724 !important;
+  border: 1px solid #c3e6cb !important;
+}
+
+.alert-danger {
+  background-color: #f8d7da !important;
+  color: #721c24 !important;
+  border: 1px solid #f5c6cb !important;
+}
+
+.alert-warning {
+  background-color: #fff3cd !important;
+  color: #856404 !important;
+  border: 1px solid #ffeeba !important;
+}
+
+.alert-info {
+  background-color: #d1ecf1 !important;
+  color: #0c5460 !important;
+  border: 1px solid #bee5eb !important;
+}
+
+/* Optional: make alerts fit your card theme */
+.alert {
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}

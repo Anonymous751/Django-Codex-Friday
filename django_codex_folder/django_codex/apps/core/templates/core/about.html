@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About - Django Codex{% endblock %}
+
+{% block content %}
+<!-- ABOUT SECTION -->
+<div class="container about-section">
+  <div class="row align-items-center g-4">
+    <!-- Image / Illustration -->
+    <div class="col-md-6">
+      <div class="about-image text-center">
+        <img src="{% static 'images/Django-The-Python-Web-Framework.jpg' %}" alt="About Django Codex" class="img-fluid rounded-4 shadow-sm">
+      </div>
+    </div>
+    <!-- Content -->
+    <div class="col-md-6">
+      <h2 class="fw-bold mb-3" style="color: var(--primary-color);">About Django Codex</h2>
+      <p class="text-secondary mb-4" style="font-size: 1.1rem;">
+        Django Codex is your all-in-one platform to master Django from scratch to advanced projects. 
+        We provide interactive tutorials, hands-on coding playgrounds, and real-world projects to boost your skills and get you job-ready.
+      </p>
+      <ul class="list-unstyled mb-4 about-features">
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Step-by-step structured learning paths</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Hands-on projects & coding playgrounds</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Community Q&A & mentorship support</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Notes, tutorials, and cheat sheets for every topic</li>
+      </ul>
+      <a href="#" class="btn btn-primary rounded-pill px-4 py-2 me-2">Explore Courses</a>
+      <a href="#" class="btn btn-outline-primary rounded-pill px-4 py-2">Try Playground</a>
+    </div>
+  </div>
+</div>
+
+<!-- Optional: Add more sections below like "Platform Stats", "Testimonials" -->
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* About Section Styles */
+.about-section {
+  background-color: var(--card-bg);
+  padding: 60px 20px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.about-section h2 {
+  font-size: 2.5rem;
+}
+
+.about-section p {
+  line-height: 1.7;
+}
+
+.about-section .about-features li {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.about-section .about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+</style>
+{% endblock %}

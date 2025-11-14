@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Courses - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+  .courses-container {
+    padding: 20px 0;
+  }
+
+  .nav-tabs {
+    justify-content: center;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .nav-tabs .nav-link {
+    color: #0C4B33;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-tabs .nav-link.active {
+    background-color: #0C4B33;
+    color: white;
+    border-radius: 8px;
+  }
+
+  .course-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+  }
+
+  .course-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .course-card img {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+
+  .card-body {
+    padding: 15px;
+  }
+
+  .price-tag {
+    font-weight: 600;
+    color: #198754;
+  }
+
+  .enroll-btn {
+    background-color: #0C4B33;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .enroll-btn:hover {
+    background-color: #0a3a27;
+  }
+</style>
+{% endblock  %}
+
+{% block content %}
+<div class="container courses-container">
+  <h2 class="text-center fw-bold mb-4">📚 Explore Our Courses</h2>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-4" id="courseTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="free-tab" data-bs-toggle="tab" data-bs-target="#free" type="button" role="tab">🆓 Free Courses</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="popular-tab" data-bs-toggle="tab" data-bs-target="#popular" type="button" role="tab">🔥 Popular Courses</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="paid-tab" data-bs-toggle="tab" data-bs-target="#paid" type="button" role="tab">💰 Paid Courses</button>
+    </li>
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="tab-content" id="courseTabsContent">
+
+    <!-- Free Courses -->
+    <div class="tab-pane fade show active" id="free" role="tabpanel" aria-labelledby="free-tab">
+      <div class="row g-4">
+        {% for course in free_courses %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card course-card">
+            <img src="{% static 'images/courses/' %}{{ course.img }}" alt="{{ course.title }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ course.title }}</h5>
+              <p class="text-secondary">{{ course.desc }}</p>
+              <small>⏱ {{ course.duration }} | 👨‍🎓 {{ course.students }} students</small>
+              <button class="btn enroll-btn w-100 mt-3">Enroll Free</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Popular Courses -->
+    <div class="tab-pane fade" id="popular" role="tabpanel" aria-labelledby="popular-tab">
+      <div class="row g-4">
+        {% for course in popular_courses %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card course-card">
+            <img src="{% static 'images/courses/' %}{{ course.img }}" alt="{{ course.title }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ course.title }}</h5>
+              <p class="text-secondary">{{ course.desc }}</p>
+              <small>⏱ {{ course.duration }} | 👨‍🎓 {{ course.students }} students</small>
+              <button class="btn enroll-btn w-100 mt-3">View Details</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Paid Courses -->
+    <div class="tab-pane fade" id="paid" role="tabpanel" aria-labelledby="paid-tab">
+      <div class="row g-4">
+        {% for course in paid_courses %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card course-card">
+            <img src="{% static 'images/courses/' %}{{ course.img }}" alt="{{ course.title }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ course.title }}</h5>
+              <p class="text-secondary">{{ course.desc }}</p>
+              <p class="price-tag">💵 {{ course.price }}</p>
+              <small>⏱ {{ course.duration }}</small>
+              <button class="btn enroll-btn w-100 mt-3">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

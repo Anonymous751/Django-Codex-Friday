@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Accordion header background */
+.accordion-button {
+    color: #000000ff; /* text color */
+}
+
+/* Accordion header hover / focus */
+.accordion-button:hover,
+.accordion-button:focus {
+    background-color: #074224; /* darker green on hover */
+    color: #fff;
+}
+
+
+
+/* Accordion borders */
+.accordion-item {
+    border: 1px solid #0C4B33;
+}
+
+</style>
+
+{% endblock  %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Frequently Asked Questions (FAQ)</h2>
+    <p class="text-secondary mb-4">Find answers to the most common questions about Django Codex.</p>
+
+    <div class="accordion" id="faqAccordion">
+
+        <!-- FAQ 1 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                    How do I create an account on Django Codex?
+                </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Click on the "Sign Up" button in the top navigation bar, fill in your details, and verify your email to start learning.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    Are there free courses available?
+                </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Yes, Django Codex offers both free and paid courses. You can filter courses in the Explore section.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    How can I track my course progress?
+                </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Your dashboard displays all enrolled courses, lessons completed, and progress bars to monitor your learning.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                    Can I download course videos for offline use?
+                </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Currently, downloading videos is not supported. You can access videos online anytime with your account.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                    How do I submit code in the Playground?
+                </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Navigate to the Playground section, select a language or project type, write your code, and click “Run” to execute it online.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading6">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                    How do I reset my password?
+                </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Click on "Log In", then "Forgot Password?" link. Follow the instructions to reset your password via email.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading7">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                    Can I get a certificate after completing a course?
+                </button>
+            </h2>
+            <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Yes, paid courses provide a certificate of completion. Certificates appear in your dashboard after finishing the course.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading8">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                    How can I contact support?
+                </button>
+            </h2>
+            <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    You can reach support via the Contact section in the footer or send an email to support@djangocodex.com.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 9 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading9">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                    Can I change my account email?
+                </button>
+            </h2>
+            <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Yes, go to your profile settings and update your email. A verification link will be sent to confirm the change.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 10 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading10">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                    Is Django Codex suitable for beginners?
+                </button>
+            </h2>
+            <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faqHeading10" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Absolutely! Django Codex offers step-by-step tutorials and courses for beginners to advanced users.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 11 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading11">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                    How do I report bugs or issues on the platform?
+                </button>
+            </h2>
+            <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faqHeading11" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Use the Contact form or email support@djangocodex.com with details of the bug or issue.
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 12 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeading12">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                    Can I suggest new features?
+                </button>
+            </h2>
+            <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faqHeading12" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Yes, we welcome feedback! Use the Contact page or send an email to suggest new features.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Django Tutorials - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+/* === LAYOUT ADJUSTMENTS === */
+body {
+  background-color: #f9fafb;
+}
+
+/* Main wrapper to account for sticky navbar height */
+.tutorials-wrapper {
+  padding: 0;
+}
+
+/* === SIDEBAR STYLING === */
+.sidebar {
+  position: sticky;
+  top: 90px;
+  height: calc(100vh - 90px);
+  background: #f8faf9;
+  border-right: 1px solid #e5e5e5;
+  overflow-y: auto;
+  padding: 25px 18px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-title {
+  background: linear-gradient(135deg, #0C4B33, #117A55);
+  color: white;
+  text-align: center;
+  font-size: 1.15rem;
+  padding: 12px 0;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Links */
+.sidebar .nav-link {
+  color: #0C4B33;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  font-size: 0.97rem;
+}
+
+.sidebar .nav-link i {
+  font-size: 1.1rem;
+  margin-right: 12px;
+}
+
+/* Hover & Active States */
+.sidebar .nav-link:hover {
+  background: linear-gradient(135deg, #e9f7f1, #dff3ea);
+  color: #0C4B33 !important;
+  transform: translateX(5px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar .nav-link.active {
+  background: linear-gradient(135deg, #0C4B33, #117A55);
+  color: white !important;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* === MAIN CONTENT AREA === */
+main {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  min-height: 100vh;
+}
+
+main h3 {
+  color: #0C4B33;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+main ul li a {
+  text-decoration: none;
+  color: #117A55;
+  transition: color 0.2s ease;
+}
+
+main ul li a:hover {
+  text-decoration: underline;
+  color: #0C4B33;
+}
+
+/* Smooth scroll + fade-in */
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 992px) {
+  .sidebar {
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+</style>
+{% endblock  %}
+
+{% block content %}
+<div class="container-fluid tutorials-wrapper">
+  <div class="row">
+    <!-- Sidebar -->
+      <!-- Sidebar -->
+    <aside class="col-lg-3 col-md-4 mb-4 ml-5">
+      <div class="sidebar p-3 bg-light border rounded-3">
+        <h5 class="fw-bold text-success text-center mb-3">Django Tutorials</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a href="#intro" class="nav-link active">1️⃣ Introduction</a></li>
+          <li class="nav-item"><a href="#core" class="nav-link">2️⃣ Core Concepts</a></li>
+          <li class="nav-item"><a href="#models" class="nav-link">3️⃣ Models & Database</a></li>
+          <li class="nav-item"><a href="#views" class="nav-link">4️⃣ Views & Templates</a></li>
+          <li class="nav-item"><a href="#auth" class="nav-link">5️⃣ Authentication</a></li>
+          <li class="nav-item"><a href="#forms" class="nav-link">6️⃣ Forms & CRUD</a></li>
+          <li class="nav-item"><a href="#advanced" class="nav-link">7️⃣ Advanced Topics</a></li>
+          <li class="nav-item"><a href="#drf" class="nav-link">8️⃣ REST API (DRF)</a></li>
+          <li class="nav-item"><a href="#deploy" class="nav-link">9️⃣ Deployment</a></li>
+          <li class="nav-item"><a href="#extras" class="nav-link">🔧 Extras</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">💡 Mini Projects</a></li>
+        </ul>
+      </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="col-lg-9 col-md-8 ml-5" >
+      <section id="intro" class="mb-5">
+        <h3>1️⃣ Introduction to Django</h3>
+        <p>Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design.</p>
+        <ul>
+          <li><a href="#">What is Django?</a></li>
+          <li><a href="#">Why use Django?</a></li>
+          <li><a href="#">Django vs Flask vs FastAPI</a></li>
+          <li><a href="#">MVT Architecture Overview</a></li>
+          <li><a href="#">Setup and Installation</a></li>
+        </ul>
+      </section>
+
+      <section id="core" class="mb-5">
+        <h3>2️⃣ Core Concepts</h3>
+        <ul>
+          <li><a href="#">Project & App Structure</a></li>
+          <li><a href="#">Understanding settings.py, urls.py, views.py, models.py</a></li>
+          <li><a href="#">Templates & Static Files</a></li>
+          <li><a href="#">Request-Response Cycle</a></li>
+          <li><a href="#">ORM Basics</a></li>
+        </ul>
+      </section>
+
+      <section id="models" class="mb-5">
+        <h3>3️⃣ Models & Database</h3>
+        <ul>
+          <li><a href="#">Creating Models</a></li>
+          <li><a href="#">Migrations</a></li>
+          <li><a href="#">Django Admin Customization</a></li>
+          <li><a href="#">QuerySets & Managers</a></li>
+          <li><a href="#">Model Relationships</a></li>
+        </ul>
+      </section>
+
+      <section id="views" class="mb-5">
+        <h3>4️⃣ Views & Templates</h3>
+        <ul>
+          <li><a href="#">Function-Based Views (FBVs)</a></li>
+          <li><a href="#">Template Inheritance</a></li>
+          <li><a href="#">Template Tags & Filters</a></li>
+          <li><a href="#">Static & Media Files</a></li>
+          <li><a href="#">Pagination</a></li>
+        </ul>
+      </section>
+
+      <section id="auth" class="mb-5">
+        <h3>5️⃣ Authentication & Authorization</h3>
+        <ul>
+          <li><a href="#">User Registration, Login, Logout</a></li>
+          <li><a href="#">Password Reset</a></li>
+          <li><a href="#">Permissions & Groups</a></li>
+          <li><a href="#">Custom User Model</a></li>
+        </ul>
+      </section>
+
+      <section id="forms" class="mb-5">
+        <h3>6️⃣ Forms & CRUD</h3>
+        <ul>
+          <li><a href="#">Django Forms & ModelForms</a></li>
+          <li><a href="#">Validation</a></li>
+          <li><a href="#">CSRF Protection</a></li>
+          <li><a href="#">CRUD Operations Example</a></li>
+        </ul>
+      </section>
+
+      <section id="advanced" class="mb-5">
+        <h3>7️⃣ Advanced Topics</h3>
+        <ul>
+          <li><a href="#">Class-Based Views</a></li>
+          <li><a href="#">Middleware</a></li>
+          <li><a href="#">Signals</a></li>
+          <li><a href="#">File Uploads</a></li>
+          <li><a href="#">Sending Emails</a></li>
+        </ul>
+      </section>
+
+      <section id="drf" class="mb-5">
+        <h3>8️⃣ REST API (DRF)</h3>
+        <ul>
+          <li><a href="#">What is an API?</a></li>
+          <li><a href="#">Setup Django REST Framework</a></li>
+          <li><a href="#">Serializers & ViewSets</a></li>
+          <li><a href="#">Simple CRUD API Example</a></li>
+        </ul>
+      </section>
+
+      <section id="deploy" class="mb-5">
+        <h3>9️⃣ Deployment</h3>
+        <ul>
+          <li><a href="#">Static & Media Files in Production</a></li>
+          <li><a href="#">PostgreSQL Setup</a></li>
+          <li><a href="#">Using .env & Secrets</a></li>
+          <li><a href="#">Deploying on Render / Railway</a></li>
+        </ul>
+      </section>
+
+      <section id="extras" class="mb-5">
+        <h3>🔧 Extras</h3>
+        <ul>
+          <li><a href="#">Django + Bootstrap</a></li>
+          <li><a href="#">Django + React Setup</a></li>
+          <li><a href="#">Redis Caching</a></li>
+          <li><a href="#">Celery Tasks</a></li>
+        </ul>
+      </section>
+
+      <section id="projects" class="mb-5">
+        <h3>💡 Mini Projects</h3>
+        <ul>
+          <li><a href="#">Blog App</a></li>
+          <li><a href="#">To-Do App</a></li>
+          <li><a href="#">Notes App</a></li>
+          <li><a href="#">E-commerce Mini</a></li>
+          <li><a href="#">Portfolio Website</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+// === Active Sidebar Link on Scroll ===
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".sidebar .nav-link");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop - 120;
+    if (scrollY >= sectionTop) current = section.getAttribute("id");
+  });
+  navLinks.forEach((link) => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) link.classList.add("active");
+  });
+});
+
+// === Fade-In Animation ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll("section").forEach((sec) => observer.observe(sec));
+
+
+
+</script>
+{% endblock %}

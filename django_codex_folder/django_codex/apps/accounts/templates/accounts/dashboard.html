@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div id="dashboard-wrapper">
+
+  {% include "includes/sidebar.html" %}
+
+  <!-- Main Content -->
+  <div id="dashboard-main">
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand navbar-light bg-light px-4 py-2 shadow-sm sticky-top">
+      <div class="d-flex align-items-center">
+        <button class="btn btn-outline-secondary me-3" id="drawerToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h5 class="mb-0">Dashboard</h5>
+      </div>
+      <ul class="navbar-nav ms-auto d-flex align-items-center">
+        <li class="nav-item me-3 position-relative">
+          <a class="nav-link" href="#">
+            <i class="fa-solid fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+          </a>
+        </li>
+        <li class="nav-item me-3">
+          <button class="btn btn-sm btn-outline-dark" id="themeToggle">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="{{ request.user.profile.profile_picture.url }}" class="rounded-circle me-2" width="35" height="35">
+            {{ request.user.first_name }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><a class="dropdown-item" href="{% url 'accounts:logout' %}">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="p-4">
+      <div class="row g-4">
+
+        <!-- Quick Stats Cards -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card shadow-sm border-0 text-center">
+            <div class="card-body">
+              <h6 class="fw-bold text-secondary"><i class="fa-solid fa-book me-1"></i> Courses</h6>
+              <h3 class="text-success mb-0">12</h3>
+              <small class="text-muted">Total enrolled</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card shadow-sm border-0 text-center">
+            <div class="card-body">
+              <h6 class="fw-bold text-secondary"><i class="fa-solid fa-calendar-check me-1"></i> Assignments</h6>
+              <h3 class="text-warning mb-0">5</h3>
+              <small class="text-muted">Upcoming</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card shadow-sm border-0 text-center">
+            <div class="card-body">
+              <h6 class="fw-bold text-secondary"><i class="fa-solid fa-award me-1"></i> Badges</h6>
+              <h3 class="text-primary mb-0">3</h3>
+              <small class="text-muted">Earned</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card shadow-sm border-0 text-center">
+            <div class="card-body">
+              <h6 class="fw-bold text-secondary"><i class="fa-solid fa-users me-1"></i> Community</h6>
+              <h3 class="text-info mb-0">8</h3>
+              <small class="text-muted">Posts today</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts & Analytics -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <h6 class="card-title fw-bold text-secondary">Course Progress Overview</h6>
+              <canvas id="courseProgressChart" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <h6 class="card-title fw-bold text-secondary">Assignments Completed</h6>
+              <canvas id="assignmentChart" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Assignments -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <h6 class="card-title text-warning fw-bold">Upcoming Assignments</h6>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">Django Forms Project - Nov 20</li>
+                <li class="list-group-item">REST API Assignment - Nov 25</li>
+                <li class="list-group-item">React Task - Dec 01</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-md-6 col-lg-8">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <h6 class="card-title fw-bold text-dark">Recent Activity</h6>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">Completed "Django Models" course</li>
+                <li class="list-group-item">Posted in Community</li>
+                <li class="list-group-item">Updated profile picture</li>
+                <li class="list-group-item">Started new "REST API" course</li>
+                <li class="list-group-item">Achieved new badge "React Beginner"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Timeline Chart -->
+        <div class="col-12">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <h6 class="card-title fw-bold text-secondary">Weekly Activity</h6>
+              <canvas id="activityTimelineChart" height="100"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  themeToggle.innerHTML = document.body.classList.contains('dark-mode')
+    ? '<i class="fa-solid fa-sun"></i>'
+    : '<i class="fa-solid fa-moon"></i>';
+});
+
+// Course Progress Doughnut Chart
+const courseCtx = document.getElementById('courseProgressChart').getContext('2d');
+new Chart(courseCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Completed', 'Remaining'],
+    datasets: [{
+      data: [5, 7],
+      backgroundColor: ['#28a745', '#e9ecef'],
+      borderWidth: 1
+    }]
+  },
+  options: {
+    plugins: { legend: { position: 'bottom' } },
+    cutout: '70%'
+  }
+});
+
+// Assignments Bar Chart
+const assignmentCtx = document.getElementById('assignmentChart').getContext('2d');
+new Chart(assignmentCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Nov 1', 'Nov 8', 'Nov 15', 'Nov 20', 'Nov 25', 'Dec 1'],
+    datasets: [{
+      label: 'Completed Assignments',
+      data: [1, 2, 1, 0, 1, 0],
+      backgroundColor: '#ffc107'
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, precision: 0 } }
+  }
+});
+
+// Activity Timeline Line Chart
+const activityCtx = document.getElementById('activityTimelineChart').getContext('2d');
+new Chart(activityCtx, {
+  type: 'line',
+  data: {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    datasets: [{
+      label: 'Actions',
+      data: [2, 3, 1, 4, 2, 3, 5],
+      borderColor: '#17a2b8',
+      backgroundColor: 'rgba(23,162,184,0.2)',
+      fill: true,
+      tension: 0.3
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, precision: 0 } }
+  }
+});
+</script>
+{% endblock %}

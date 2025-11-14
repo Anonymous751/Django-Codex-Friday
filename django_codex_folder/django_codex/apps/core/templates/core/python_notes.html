@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Python Notes - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.note-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 1.8rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.note-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.note-card h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+
+.note-card ul {
+    list-style: none;
+    padding-left: 0;
+    color: var(--text-secondary);
+}
+
+.note-card ul li {
+    margin-bottom: 0.8rem;
+}
+
+.note-card code {
+    display: block;
+    background: #f5f5f5;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: #e74c3c;
+}
+
+.page-title {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.page-subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Python Notes</h1>
+    <p class="page-subtitle">Complete Python reference with detailed explanations, examples, and best practices.</p>
+
+    <div class="notes-container">
+
+        <!-- Python Basics -->
+        <div class="note-card">
+            <h3>Python Basics</h3>
+            <ul>
+                <li><strong>Variables & Data Types:</strong> Store data: int, float, str, bool.
+                    <code>x = 10  # int</code>
+                    <code>name = "Alice"  # str</code></li>
+                <li><strong>Type Conversion:</strong> int(), float(), str(), bool() to convert types.
+                    <code>x = int("5")  # 5</code></li>
+                <li><strong>Operators:</strong> Arithmetic (+, -, *, /, %, **, //), Logical (and, or, not), Comparison (==, !=, >, <), Assignment (=, +=, -=).
+                    <code>x += 5  # x = x + 5</code></li>
+                <li><strong>Input/Output:</strong> input() & print(), formatted strings.
+                    <code>name = input("Enter name: ")</code>
+                    <code>print(f"Hello {name}")</code></li>
+                <li><strong>Comments & Docstrings:</strong> # single line, """ multi-line """
+                    <code>"""This function adds two numbers"""</code></li>
+                <li><strong>Keywords & Identifiers:</strong> Cannot use reserved words as variable names.</li>
+                <li><strong>Indentation:</strong> Defines code blocks, 4 spaces recommended.</li>
+            </ul>
+        </div>
+
+        <!-- Control Flow -->
+        <div class="note-card">
+            <h3>Control Flow</h3>
+            <ul>
+                <li><strong>if, elif, else:</strong>
+                    <code>if x>0: print("Positive") elif x==0: print("Zero") else: print("Negative")</code>
+                </li>
+                <li><strong>Loops:</strong> for iterates, while repeats until condition False.
+                    <code>for i in range(5): print(i)</code>
+                    <code>while x>0: x-=1</code></li>
+                <li><strong>Break & Continue:</strong> break exits loop, continue skips iteration.
+                    <code>for i in range(5): if i==3: break</code></li>
+                <li><strong>Pass:</strong> placeholder
+                    <code>def func(): pass</code></li>
+                <li><strong>List Comprehensions:</strong> compact list creation
+                    <code>[x**2 for x in range(5) if x%2==0]</code></li>
+                <li><strong>Nested Loops:</strong>
+                    <code>for i in range(3): for j in range(2): print(i,j)</code></li>
+            </ul>
+        </div>
+
+        <!-- Functions -->
+        <div class="note-card">
+            <h3>Functions</h3>
+            <ul>
+                <li><strong>Defining Functions:</strong>
+                    <code>def greet(name): return f"Hello {name}"</code></li>
+                <li><strong>Parameters & Arguments:</strong> positional, keyword, default, *args, **kwargs.
+                    <code>def add(a,b=5,*args,**kwargs):</code></li>
+                <li><strong>Return Values:</strong> return single/multiple values
+                    <code>return a,b</code></li>
+                <li><strong>Lambda Functions:</strong>
+                    <code>square = lambda x: x**2</code></li>
+                <li><strong>map(), filter(), reduce():</strong>
+                    <code>list(map(lambda x:x*2, [1,2,3]))</code>
+                    <code>list(filter(lambda x:x%2==0, [1,2,3,4]))</code></li>
+                <li><strong>Recursion:</strong>
+                    <code>def factorial(n): return 1 if n==0 else n*factorial(n-1)</code></li>
+                <li><strong>Scope & Lifetime:</strong> Local, Global, Nonlocal.
+                    <code>global x</code></li>
+            </ul>
+        </div>
+
+        <!-- Data Structures -->
+        <div class="note-card">
+            <h3>Data Structures</h3>
+            <ul>
+                <li><strong>Lists:</strong> Mutable, ordered
+                    <code>lst=[1,2,3]; lst.append(4)</code></li>
+                <li><strong>Tuples:</strong> Immutable, ordered
+                    <code>tup=(1,2,3)</code></li>
+                <li><strong>Sets:</strong> Unique, unordered
+                    <code>myset={1,2,2,3}</code></li>
+                <li><strong>Dictionaries:</strong> Key-value
+                    <code>dict={"a":1,"b":2}</code></li>
+                <li><strong>Strings:</strong> Immutable
+                    <code>s="hello"; s.upper()</code></li>
+                <li><strong>Comprehensions:</strong> list, dict, set
+                    <code>{x:x*2 for x in range(5)}</code></li>
+            </ul>
+        </div>
+
+        <!-- OOP in Python -->
+        <div class="note-card">
+            <h3>OOP</h3>
+            <ul>
+                <li><strong>Classes & Objects:</strong>
+                    <code>class Person: pass; p=Person()</code></li>
+                <li><strong>Attributes & Methods:</strong>
+                    <code>p.name="Alice"; def greet(self): print("Hi")</code></li>
+                <li><strong>Inheritance:</strong>
+                    <code>class Employee(Person): pass</code></li>
+                <li><strong>Polymorphism:</strong>
+                    <code>class Cat: def sound(self): print("Meow")</code>
+                    <code>class Dog: def sound(self): print("Bark")</code></li>
+                <li><strong>Encapsulation:</strong>
+                    <code>self._hidden = 10</code></li>
+                <li><strong>Special Methods:</strong>
+                    <code>__init__, __str__, __repr__</code></li>
+            </ul>
+        </div>
+
+        <!-- Modules & Packages -->
+        <div class="note-card">
+            <h3>Modules & Packages</h3>
+            <ul>
+                <li><strong>Importing:</strong> import math, from math import sqrt</li>
+                <li><strong>Standard Library:</strong> os, sys, math, random, datetime, collections, itertools, functools, json, csv</li>
+                <li><strong>Third-party Modules:</strong> pip install requests, numpy, pandas</li>
+                <li><strong>Creating Packages:</strong> __init__.py for package initialization</li>
+            </ul>
+        </div>
+
+        <!-- Exception Handling -->
+        <div class="note-card">
+            <h3>Exception Handling</h3>
+            <ul>
+                <li><strong>try/except/finally:</strong>
+                    <code>try: x=1/0 except ZeroDivisionError: print("Error") finally: print("Done")</code></li>
+                <li><strong>Raise:</strong>
+                    <code>raise ValueError("Invalid")</code></li>
+                <li><strong>Custom Exceptions:</strong>
+                    <code>class MyError(Exception): pass</code></li>
+                <li><strong>Common Exceptions:</strong> ValueError, TypeError, IndexError, KeyError, FileNotFoundError</li>
+            </ul>
+        </div>
+
+        <!-- File Handling -->
+        <div class="note-card">
+            <h3>File Handling</h3>
+            <ul>
+                <li><strong>Open & Modes:</strong> r, w, a, rb, wb
+                    <code>with open("file.txt","r") as f: data=f.read()</code></li>
+                <li><strong>Read/Write Methods:</strong> read(), readline(), readlines(), write(), writelines()</li>
+                <li><strong>CSV & JSON:</strong> csv.reader/writer, json.load/dump</li>
+                <li><strong>OS Module:</strong> os.path.exists(), os.mkdir(), os.remove()</li>
+            </ul>
+        </div>
+
+        <!-- Advanced Topics -->
+        <div class="note-card">
+            <h3>Advanced Topics</h3>
+            <ul>
+                <li><strong>Decorators:</strong>
+                    <code>def deco(f): return lambda x: f(x)+1</code></li>
+                <li><strong>Generators & Iterators:</strong>
+                    <code>def gen(): yield 1; next(gen())</code></li>
+                <li><strong>Context Managers:</strong> with statement
+                    <code>with open("file.txt") as f: pass</code></li>
+                <li><strong>Regular Expressions:</strong> import re; re.match(), re.search()</li>
+                <li><strong>Multithreading & Multiprocessing:</strong> threading.Thread, multiprocessing.Process</li>
+                <li><strong>Virtual Environments:</strong> python -m venv env</li>
+                <li><strong>pip:</strong> pip install package, pip freeze</li>
+                <li><strong>Logging:</strong> import logging; logging.basicConfig(level=logging.INFO)</li>
+                <li><strong>Unit Testing:</strong> import unittest; class Test(unittest.TestCase): pass</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

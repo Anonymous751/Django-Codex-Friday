@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Full-Stack Projects — Django, DRF & Frontends | Django Codex{% endblock %}
+
+{% block content %}
+<div class="container projects-section">
+
+  <h1 class="text-center mb-3" style="color: var(--text-primary)">Full-Stack Project Examples</h1>
+  <p class="text-center small mb-5">
+    Sample projects built with Django, DRF, React, Next.js, and Angular. Click on a card to explore more details.
+  </p>
+
+  <!-- Full-stack Django -->
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/django-projects.jpg' %}" alt="Blog Platform" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">Blog Platform</h3>
+      <p class="text-secondary mb-3">
+        A full CRUD blog with user authentication, server-rendered templates, and admin management.
+      </p>
+    </div>
+  </div>
+
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center order-md-2">
+      <img src="{% static 'images/django_projects_1.png' %}" alt="E-commerce Store" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">E-commerce Store</h3>
+      <p class="text-secondary mb-3">
+        Shopping cart, product catalog, and checkout system built with Django views and templates.
+      </p>
+    </div>
+  </div>
+
+  <!-- DRF -->
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/drf_1.png' %}" alt="REST API Blog" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">REST API for Blog</h3>
+      <p class="text-secondary mb-3">
+        CRUD API for blog posts with JWT authentication and pagination using Django REST Framework.
+      </p>
+    </div>
+  </div>
+
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center order-md-2">
+      <img src="{% static 'images/drf_2.png' %}" alt="E-commerce API" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">E-commerce API</h3>
+      <p class="text-secondary mb-3">
+        Backend API for an online store, including products, orders, and user endpoints.
+      </p>
+    </div>
+  </div>
+
+  <!-- React + Django + DRF -->
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/django_react_1.png' %}" alt="React Blog" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">React Blog</h3>
+      <p class="text-secondary mb-3">
+        Frontend in React consuming a DRF API with list, detail, and create post features.
+      </p>
+    </div>
+  </div>
+
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center order-md-2">
+      <img src="{% static 'images/django_react.png' %}" alt="React E-commerce" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">React E-commerce</h3>
+      <p class="text-secondary mb-3">
+        React frontend interacting with Django REST API for products, cart, and checkout.
+      </p>
+    </div>
+  </div>
+
+  <!-- Next.js + Django + DRF -->
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/next_drf_1.png' %}" alt="Next.js Blog" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">Next.js Blog</h3>
+      <p class="text-secondary mb-3">
+        Server-side rendered blog consuming DRF API with SEO-friendly pages.
+      </p>
+    </div>
+  </div>
+
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center order-md-2">
+      <img src="{% static 'images/next_drf_2.webp' %}" alt="Next.js E-commerce" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">Next.js E-commerce</h3>
+      <p class="text-secondary mb-3">
+        Next.js frontend with ISR, fetching data from Django REST API for a modern store.
+      </p>
+    </div>
+  </div>
+
+  <!-- Angular + Django + DRF -->
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center">
+      <img src="{% static 'images/angular_drf_1.jpeg' %}" alt="Angular Blog" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-2">Angular Blog</h3>
+      <p class="text-secondary mb-3">
+        SPA in Angular interacting with DRF API for blog posts and comments.
+      </p>
+    </div>
+  </div>
+
+  <div class="row align-items-center g-4 project-card">
+    <div class="col-md-6 text-center order-md-2">
+      <img src="{% static 'images/angular_drf_2.png' %}" alt="Angular E-commerce" class="img-fluid rounded-4 shadow-sm project-img">
+    </div>
+    <div class="col-md-6 order-md-1">
+      <h3 class="fw-bold mb-2">Angular E-commerce</h3>
+      <p class="text-secondary mb-3">
+        Angular frontend with reactive forms and DRF backend API for store management.
+      </p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.projects-section {
+  background-color: var(--card-bg);
+  padding: 60px 20px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.project-card {
+  margin-bottom: 60px;
+}
+
+.project-card h3 {
+  font-size: 1.8rem;
+}
+
+.project-card p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.project-img {
+  max-width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+@media(max-width: 768px){
+  .project-img { height: 200px; }
+  .project-card h3 { font-size: 1.5rem; }
+}
+</style>
+{% endblock %}

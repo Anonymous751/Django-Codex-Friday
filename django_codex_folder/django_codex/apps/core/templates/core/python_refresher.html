@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Python Refresher - Django Codex{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Card hover animation */
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  /* Badge pop-in effect */
+  .badge {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  .card:hover .badge {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  /* Buttons transition */
+  .btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2 class="mb-4">Python Refresher</h2>
+  <p class="text-secondary">Before jumping into Django, refresh your Python knowledge with these essential topics.</p>
+
+  <div class="row g-3">
+    <!-- Python Basics -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Python Basics <span class="badge bg-danger ms-1">Must Know</span></h5>
+          <p class="card-text">Variables, types, type conversion, input/output, comments, and docstrings.</p>
+          <a href="https://www.programiz.com/python-programming" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operators -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Operators</h5>
+          <p class="card-text">Arithmetic, comparison, logical, assignment, and membership operators.</p>
+          <a href="https://www.programiz.com/python-programming/operators" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Flow -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Control Flow <span class="badge bg-info ms-1">New</span></h5>
+          <p class="card-text">Conditional statements (if/elif/else), loops (for/while), and loop controls.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Functions -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Functions</h5>
+          <p class="card-text">Defining/calling functions, parameters, return values, lambda functions, <b>*args & **kwargs</b>.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Structures -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Data Structures <span class="badge bg-danger ms-1">Must Know</span></h5>
+          <p class="card-text">Lists, tuples, sets, dictionaries, strings, and string methods.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comprehensions -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Comprehensions</h5>
+          <p class="card-text">List, dictionary, and set comprehensions for Pythonic code.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Handling -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Error Handling</h5>
+          <p class="card-text">Try/except/finally blocks and raising exceptions.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modules & Packages -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Modules & Packages</h5>
+          <p class="card-text">Import standard modules like os, datetime, random, and creating your own modules.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Handling -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">File Handling <span class="badge bg-info ms-1">New</span></h5>
+          <p class="card-text">Reading/writing files using open() and the 'with' statement.</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OOP Basics -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">OOP Basics <span class="badge bg-danger ms-1">Must Know</span></h5>
+          <p class="card-text">Classes, objects, attributes, methods, inheritance, and super().</p>
+          <a href="https://replit.com/languages/python3" target="_blank" class="btn btn-primary btn-sm">Try it Online</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

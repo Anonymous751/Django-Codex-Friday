@@ -1,0 +1,122 @@
+<!-- sidebar.html -->
+<nav id="topDrawer">
+  <div class="d-flex flex-column h-100 p-3 position-relative">
+    
+    <!-- Close button -->
+    <button class="btn btn-light position-absolute top-0 end-0 m-3" id="closeDrawer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <!-- Drawer Header -->
+    <h4 class="text-center mb-4">Django Codex</h4>
+
+    <!-- Navigation Links -->
+    <ul class="nav flex-column mb-4">
+      <li class="nav-item mb-2">
+        <a href="{% url 'accounts:dashboard' %}" class="nav-link drawer-link">
+          <i class="fa-solid fa-book me-2"></i> Courses
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="#" class="nav-link drawer-link">
+          <i class="fa-solid fa-code me-2"></i> Playground
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="#" class="nav-link drawer-link">
+          <i class="fa-solid fa-users me-2"></i> Community
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="#" class="nav-link drawer-link">
+          <i class="fa-solid fa-user me-2"></i> Profile
+        </a>
+      </li>
+      {% if request.user.is_staff %}
+      <li class="nav-item mt-auto">
+        <a href="#" class="nav-link drawer-link">
+          <i class="fa-solid fa-cogs me-2"></i> Admin Panel
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<style>
+#topDrawer {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow: hidden;
+
+  /* Slightly darker transparent background for contrast */
+  background: rgba(0, 0, 0, 0.5); 
+  backdrop-filter: blur(12px);
+
+  z-index: 1050;
+  transition: height 0.3s ease, padding 0.3s ease;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  border-radius: 0 0 15px 15px;
+}
+
+#topDrawer.show {
+  height: 50vh;
+  padding: 1rem;
+}
+
+#topDrawer > div {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#topDrawer.show > div {
+  opacity: 1;
+}
+
+/* Close button styling */
+#closeDrawer {
+  background: rgba(255,255,255,0.9);
+  color: #000;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Drawer links */
+.drawer-link {
+  color: #fff; /* keep white over darker background */
+  transition: color 0.2s;
+}
+.drawer-link:hover {
+  color: #ffd700;
+}
+
+/* Header text */
+#topDrawer h4 {
+  color: #fff;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const drawer = document.getElementById('topDrawer');
+  const toggleBtn = document.getElementById('drawerToggle');
+  const closeBtn = document.getElementById('closeDrawer');
+
+  // Open drawer
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      drawer.classList.toggle('show');
+    });
+  }
+
+  // Close drawer
+  if (closeBtn && drawer) {
+    closeBtn.addEventListener('click', () => {
+      drawer.classList.remove('show');
+    });
+  }
+});
+</script>
